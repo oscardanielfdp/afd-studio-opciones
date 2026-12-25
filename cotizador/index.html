@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cotizador · AFD Studio</title>
+<link rel="icon" href="monogram.svg">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="visual.css">
+</head>
+<body>
+<header class="top no-print">
+  <a class="brand" href="#cotizaciones" aria-label="Inicio"><img src="monogram.svg" alt="" width="44" height="28"><span>Cotizador</span></a>
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#cotizaciones" data-tab="cotizaciones">Cotizaciones</a>
+    <a href="#catalogo" data-tab="catalogo">Catálogo</a>
+    <a href="#plantillas" data-tab="plantillas">Plantillas</a>
+    <a href="#control" data-tab="control">Control de obra</a>
+    <a href="#ajustes" data-tab="ajustes">Ajustes</a>
+  </nav>
+  <div class="top__end">
+    <button class="tutor-btn" id="tour-open" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tour-menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 8.4v7.2l6-3.6z" fill="currentColor"/></svg>Tutorial</button>
+    <button class="ghost icon-btn" id="undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="saved" id="saved" aria-live="polite">Guardado</span>
+  </div>
+  <div class="tutor-menu" id="tour-menu" hidden></div>
+</header>
+<main id="view" tabindex="-1"><p class="loading">Cargando…</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dlg" class="dlg"></dialog>
+<script src="seed.js"></script>
+<script src="draw.js"></script>
+<script src="codec.js"></script>
+<script src="visual.js"></script>
+<script src="app.js"></script>
+<script src="tutorial.js"></script>
+</body>
+</html>
