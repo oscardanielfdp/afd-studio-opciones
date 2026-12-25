@@ -1,0 +1,53 @@
+@font-face{font-family:Bricolage;src:url(../fonts/bricolage-grotesque-latin-wdth-normal.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+:root{--ink:#111216;--wall:clamp(7px,.75vw,12px);--x:clamp(14px,1.8vw,28px);--ease:cubic-bezier(.7,0,.15,1)}
+*{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{font:500 16px/1.42 Bricolage,system-ui,sans-serif;color:var(--ink);background:#fff;overflow:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #2447E6;outline-offset:3px}
+.home{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:var(--x);gap:clamp(12px,1.5vw,22px)}
+.bar{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,2.4vw,40px);align-items:center}.logo img{height:clamp(34px,3.6vw,54px)}
+h1{font-size:clamp(34px,5.1vw,92px);line-height:.9;letter-spacing:-.045em;font-weight:700}.bar p{max-width:25ch;font-size:16px;line-height:1.25}
+
+.plan{position:relative;display:grid;gap:var(--wall);padding:var(--wall);background:var(--ink);grid-template:"coc ter cua" .8fr "coc sal cua" .75fr "ban sal tv" .85fr "ban hal tv" .52fr/3.3fr 5fr 3.5fr;min-height:0}
+.rm{position:relative;overflow:visible;background:#fff;display:block}
+.rm__in{position:absolute;inset:0;overflow:hidden}
+.rm svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.8}.rm svg *{vector-effect:non-scaling-stroke}
+.rm__ph{position:absolute;inset:0;clip-path:circle(0 at var(--mx,50%) var(--my,50%));transition:clip-path .75s var(--ease);background:var(--c)}.rm__ph img{width:100%;height:100%;object-fit:cover}.rm__ph:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(17,18,22,.7))}
+.rm.on .rm__ph{clip-path:circle(150% at var(--mx,50%) var(--my,50%))}
+.rm b{position:absolute;z-index:3;left:14px;bottom:10px;font-size:clamp(20px,2.1vw,38px);line-height:1;letter-spacing:-.035em;font-weight:700;padding:3px 7px 5px;margin:0 0 -3px -7px;background:#fff;transition:color .3s .15s,background .3s}.rm.on b{color:#fff;background:transparent}
+.rm:after,.rm:before{content:"";position:absolute;z-index:4;background:#fff}
+/* puertas y ventanas: huecos en el muro */
+.r-coc:after{right:calc(var(--wall)*-1 - .5px);top:62%;width:calc(var(--wall) + 1px);height:62px}.r-ban:after{top:calc(var(--wall)*-1 - .5px);right:16%;height:calc(var(--wall) + 1px);width:50px}
+.r-ter:after{bottom:calc(var(--wall)*-1 - .5px);left:28%;height:calc(var(--wall) + 1px);width:40%}.r-cua:after{left:calc(var(--wall)*-1 - .5px);bottom:12%;width:calc(var(--wall) + 1px);height:54px}
+.r-tv:after{left:calc(var(--wall)*-1 - .5px);top:22%;width:calc(var(--wall) + 1px);height:80px}.r-hal:after{bottom:calc(var(--wall)*-1 - .5px);left:46%;height:calc(var(--wall) + 1px);width:66px}.r-hal:before{top:calc(var(--wall)*-1 - .5px);left:38%;height:calc(var(--wall) + 1px);width:110px}
+.r-coc:before{left:calc(var(--wall)*-1 + 2px);top:24%;width:calc(var(--wall) - 4px);height:34%}.r-cua:before{right:calc(var(--wall)*-1 + 2px);top:22%;width:calc(var(--wall) - 4px);height:42%}.r-tv:before{right:calc(var(--wall)*-1 + 2px);top:26%;width:calc(var(--wall) - 4px);height:46%}.r-ter:before{top:calc(var(--wall)*-1 + 2px);left:8%;height:calc(var(--wall) - 4px);width:84%}
+.r-hal{background:#2447E6;color:#fff}.r-hal b{background:none}.r-hal:before,.r-hal:after{background:#2447E6}.r-hal i{position:absolute;right:18px;bottom:16px;font-style:normal;font-size:16px}
+.more{display:flex;justify-content:space-between;align-items:center;gap:20px}.more__n{font-size:15px;color:#5E6068}.more nav{display:flex;gap:clamp(18px,2.4vw,40px)}
+.more button{display:flex;align-items:center;gap:12px;font-weight:600;min-height:48px}.more button img{width:62px;height:46px;object-fit:cover;transition:width .5s var(--ease)}.more button:hover img{width:96px}
+
+/* ambiente abierto */
+.stage{position:fixed;inset:0;z-index:10;overflow:hidden}
+.v{position:absolute;inset:0;background:var(--c);color:var(--t);padding:var(--x);display:grid;grid-template-columns:minmax(260px,1fr) auto;grid-template-rows:auto 1fr auto;gap:clamp(12px,1.8vw,28px) clamp(20px,7.5vw,130px);overflow:hidden;will-change:transform}
+.v h2{grid-column:1/-1;font-weight:800;line-height:.82;letter-spacing:-.055em;white-space:nowrap;font-size:var(--fs,15vw);padding:.03em 0 .12em;margin-left:-.04em}
+.v__ph{position:relative;grid-column:2;grid-row:2/4;height:100%;min-height:0;aspect-ratio:var(--ar,1.33);max-width:64vw;justify-self:end;align-self:end;overflow:hidden;background:rgba(0,0,0,.15)}.v__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;z-index:3;right:12px;bottom:12px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;padding:5px 11px}
+.v__tx{max-width:46ch;align-self:start}.v__tx h3{font-size:clamp(22px,2vw,34px);line-height:1.04;letter-spacing:-.03em;margin-bottom:12px;font-weight:700}.v__tx p{font-size:clamp(15px,1.12vw,18px)}
+.v__tx ul{list-style:none;padding:0;font-size:clamp(20px,1.8vw,30px);line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.v__ft{align-self:end;display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.th{display:flex;gap:7px;flex-wrap:wrap}.th button{width:64px;height:64px;overflow:hidden;opacity:.55;transition:opacity .25s}.th button[aria-pressed=true],.th button:hover{opacity:1}.th button[aria-pressed=true]{box-shadow:0 0 0 3px var(--t)}.th img{width:100%;height:100%;object-fit:cover}
+.mini{display:grid;gap:3px;width:148px;height:78px;padding:3px;background:var(--t);grid-template:"coc ter cua" .8fr "coc sal cua" .75fr "ban sal tv" .85fr "ban hal tv" .52fr/3.3fr 5fr 3.5fr}.mini button{background:var(--c);transition:background .2s}.mini button:hover{background:color-mix(in srgb,var(--c) 45%,var(--t))}.mini button[aria-current]{background:var(--t)}
+.a-coc{grid-area:coc}.a-ter{grid-area:ter}.a-cua{grid-area:cua}.a-sal{grid-area:sal}.a-ban{grid-area:ban}.a-tv{grid-area:tv}.a-hal{grid-area:hal}
+.sw{position:absolute;z-index:5;width:clamp(104px,10vw,168px);aspect-ratio:1;touch-action:none;box-shadow:0 18px 34px -14px rgba(0,0,0,.55);background-size:cover;cursor:grab}.sw:active{cursor:grabbing}
+.sw span{position:absolute;left:0;right:0;top:100%;background:#fff;color:var(--ink);font-size:13px;line-height:1.2;font-weight:600;padding:7px 9px 8px}
+.ctl{position:fixed;z-index:20;right:var(--x);top:var(--x);display:flex;gap:6px}.ctl button{height:50px;padding:0 20px;background:#fff;color:var(--ink);font-weight:700}.ctl button.sq{width:50px;padding:0;display:grid;place-items:center}.ctl button:hover{background:var(--ink);color:#fff}.ctl svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.2}
+.v--c{display:flex;flex-direction:column;justify-content:space-between}.v--c h2{white-space:normal;font-size:clamp(60px,14.5vw,270px)}.v--c .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}.v--c a.go{background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:clamp(20px,2vw,32px);padding:22px 30px}.v--c a.go:hover{background:var(--ink);color:#fff}.v--c p{font-size:20px;max-width:34ch}
+
+@media (max-width:860px){
+  body{overflow:auto}.home{height:auto;min-height:100dvh}.bar{grid-template-columns:auto 1fr;gap:14px}.bar p{display:none}h1{font-size:9.6vw}
+  .plan{min-height:min(690px,calc(100dvh - 180px));grid-template:"ter ter" .72fr "coc sal" 1.25fr "ban sal" .55fr "ban tv" .3fr "cua tv" .82fr "cua hal" .52fr/1fr 1.15fr}
+  .r-coc:after{top:44%}.r-cua:after,.r-ban:before{display:none}.r-tv:after{top:46%;height:50px}.r-hal:before{width:60px}.r-hal i{display:none}.r-tv:before,.r-coc:before{height:40%}.r-cua:before{right:auto;left:calc(var(--wall)*-1 + 2px)}
+  .more{display:block}.more nav{display:grid;gap:6px;margin-top:8px}.more button img{width:96px;height:66px}
+  .v{display:flex;flex-direction:column;gap:0;overflow-y:auto;padding-top:76px;padding-bottom:36px}.v h2{margin-bottom:10px}.v__ph{width:100%;height:auto;max-width:none}.v__ph{flex:none;order:1;align-self:stretch}.v__ft{order:2;gap:16px;margin-top:16px;align-self:start;align-items:center;flex-wrap:nowrap}.v.sws .v__ft{margin-top:112px}.v__tx{order:3;margin:26px 0 0}.tag{right:auto;left:10px;bottom:auto;top:10px}.mini{flex:none;width:74px;height:104px;grid-template:"ter ter" .72fr "coc sal" 1.25fr "ban sal" .55fr "ban tv" .3fr "cua tv" .82fr "cua hal" .52fr/1fr 1.15fr}.v--c .mini{margin-top:0}.th button{width:58px;height:58px}
+  .sw{width:92px}.v--c{display:flex;padding-top:96px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
